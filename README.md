@@ -1,20 +1,54 @@
-# Multiscale Imaging Datasets for Full-Scale Pore Structure Characterization in Porous Building Materials
+# Multiscale Imaging Datasets of Porous Building Materials
 
-**PBM-imaging-datasets** shares representative 2D slices from 3D imaging of ceramic brick and calcium silicate insulation board. The scans were collected as part of doctoral research at KU Leuven to characterize pore structures across imaging scales.
+[![License](https://img.shields.io/badge/License-see%20LICENSE-blue.svg)](LICENSE)
+[![Paper: CBM 2025](https://img.shields.io/badge/Paper-Constr.%20Build.%20Mater.%202025-informational)](https://doi.org/10.1016/j.conbuildmat.2025.140181)
+[![Paper: NDT&E 2026](https://img.shields.io/badge/Paper-NDT%26E%20International%202026-informational)](https://doi.org/10.1016/j.ndteint.2026.103709)
 
-## Browse the images
+Representative 2D slices from 3D images of **ceramic brick** and **calcium silicate insulation**. The images were acquired by **X-ray computed tomography (XCT)**, **X-ray microscopy (XRM)** and **focused ion beam–scanning electron microscopy (FIB-SEM)** during doctoral research at KU Leuven, and together they cover pore structures from millimetres down to about 10 nm.
 
-| Material | X-ray computed tomography (XCT) | X-ray microscopy (XRM) | Focused ion beam scanning electron microscopy (FIB-SEM) |
+![Representative slices of ceramic brick and calcium silicate insulation across imaging scales](docs/overview.png)
+
+## Dataset overview
+
+### Ceramic brick
+
+| Method | Instrument / site | Voxel size | Specimens |
 | --- | --- | --- | --- |
-| [Ceramic brick](ceramic-brick/) | [TESCAN UniTOM HR](ceramic-brick/XCT/Tescan-Unitom-HR/) | [Aachen](ceramic-brick/XRM/Aachen/Zeiss-Ultra/) and [Manchester](ceramic-brick/XRM/Manchester/) | [Specimen folders](ceramic-brick/FIB-SEM/) |
-| [Calcium silicate insulation](calcium-silicate-insulation/) | [500 nm](calcium-silicate-insulation/XCT/500nm/) and [75 nm](calcium-silicate-insulation/XCT/75nm/) voxel sizes | [ZEISS Xradia Ultra](calcium-silicate-insulation/XRM/Zeiss-Ultra/) | [10 nm](calcium-silicate-insulation/FIBSEM/10nm/) and [30 nm](calcium-silicate-insulation/FIBSEM/30nm/) folders |
+| XCT | TESCAN UniTOM HR, KU Leuven | 4.8, 2.4, 1.2, 0.6, 0.3 µm | 18 folders: 6 specimen-size / voxel-size combinations × 3 specimens |
+| XRM | ZEISS Xradia Versa, University of Manchester | 315 nm, 158 nm | 2 |
+| XRM | ZEISS Xradia Ultra (LFOV / HRES), Aachen and Manchester | see acquisition settings | 6 |
+| FIB-SEM | — | — | 3 |
 
-The ceramic brick XCT collection contains 18 specimen folders across six combinations of specimen size and voxel size, spanning voxel sizes from 0.3 to 4.8 µm. For example, `CB_1.5mm_0.3um_1` identifies the 1.5 mm specimen size, the 0.3 µm voxel size and specimen 1. Acquisition settings accompany some scans in their folders.
+XCT folders are named `CB_<specimen size>_<voxel size>_<specimen>`. For example, `CB_1.5mm_0.3um_1` is a 1.5 mm specimen scanned at a 0.3 µm voxel size (specimen 1).
 
-## Request the full 3D datasets
+📁 [`ceramic-brick/`](ceramic-brick/)
 
-The images here are selected slices from the 3D volumes. To request the full datasets, contact **Prof. Hans Janssen** (KU Leuven) at **hans.janssen@kuleuven.be**. Include the material and, where possible, the imaging method, voxel size or specimen folder you are interested in.
+### Calcium silicate insulation
+
+| Method | Voxel size | Specimens |
+| --- | --- | --- |
+| XCT | 500 nm, 75 nm | 1 each |
+| XRM (ZEISS Xradia Ultra) | see acquisition settings | 2 |
+| FIB-SEM | 30 nm, 10 nm | 1 / 3 |
+
+📁 [`calcium-silicate-insulation/`](calcium-silicate-insulation/)
+
+Acquisition settings are stored next to the scans where they are available.
+
+## Full 3D datasets
+
+This repository holds selected slices only. The full 3D volumes can be requested from **Prof. Hans Janssen** (KU Leuven, hans.janssen@kuleuven.be). Please state the material, imaging method and voxel size or specimen folder you need.
+
+## Related work
+
+- Shi C, Soete J, Janssen H (2025). Characterizing the pore structure of a porous building material: impacts of image acquisition, image denoising and image segmentation choices. *Construction and Building Materials* 464, 140181. [doi:10.1016/j.conbuildmat.2025.140181](https://doi.org/10.1016/j.conbuildmat.2025.140181)
+- Shi C, Janssen H (2026). Stochastic full-scale pore network generation for porous building materials: case study on ceramic brick. *NDT & E International* 161, 103709. [doi:10.1016/j.ndteint.2026.103709](https://doi.org/10.1016/j.ndteint.2026.103709)
+- Code that uses these data: [pore-network-generator](https://github.com/ChengnanShi-Work/pore-network-generator) · [bwfpnm](https://github.com/ChengnanShi-Work/bwfpnm)
+
+## Acknowledgements
+
+Imaging was carried out at the KU Leuven XCT Core Facility, the Leuven NanoCentre, the University of Manchester and Martin Luther University Halle-Wittenberg.
 
 ## License
 
-See [LICENSE](LICENSE) for the repository license.
+See [LICENSE](LICENSE).
